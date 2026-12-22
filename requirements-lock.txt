@@ -1,4 +1,4 @@
-# Full lock of .venv (Python 3.13.17). Install: .venv\Scripts\python.exe -m pip install -r requirements-lock.txt
+# Full lock of .venv (Python 3.14.11). Install: .venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 altgraph==0.17.5
 customtkinter==6.0.0
 darkdetect==0.8.0
@@ -13,9 +13,9 @@ protobuf==7.36.2
 psutil==7.2.2
 pyinstaller==6.22.3
 pyinstaller-hooks-contrib==2026.9
-pymupdf==2.1
-pymupdf4llm==2.1
-pymupdf_layout==2.1
+pymupdf==2.3
+pymupdf4llm==2.3
+pymupdf_layout==2.3
 pywin32-ctypes==0.2.3
 PyYAML==6.0.3
 setuptools==84.2.1

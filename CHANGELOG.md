@@ -1,5 +1,24 @@
 # 版本紀錄
 
+## v1.0.2
+
+### 套件更新
+
+- PyMuPDF 2.1 → 2.3，內含的 MuPDF 1.28.6 → 1.28.7。連帶安裝的 pymupdf4llm 與 pymupdf_layout 同步為 2.3，兩者不會封裝進 EXE。
+- 建置與內嵌的 Python 3.13.17 → 3.14.11，隨附的 Tcl/Tk 8.6 → 9.0.5。
+- 其他直接相依套件已是最新穩定版，維持不變：Pillow 13.0.0、CustomTkinter 6.0.0、PyInstaller 6.22.3、pefile 2024.8.26。
+
+### 修正
+
+- MuPDF 1.28.7 已納入 CVE-2026-112036 的簽章驗證修補，以及多項記憶體越界讀取與無限遞迴修正。 [Artifex 修補提交](https://github.com/ArtifexSoftware/mupdf/commit/3984925b660afb8a781ddf504021e91be1bc671e)
+- 更新第三方授權資料，新增隨 Tcl 9 附帶的 LibTomMath 授權。
+- 轉換功能與介面沒有變更。
+
+### 已知限制
+
+- 單頁輸出上限為 8,000 萬像素。取消會在目前的原生呼叫或 JPG 寫入返回後生效。內嵌 CID 字型仍可能使轉換卡住或耗用大量記憶體。 [FreeType CVE-2026-95512](https://access.redhat.com/security/cve/cve-2026-95512)
+- Pillow 13.0.0 的 ImageMath 有整數除法當機漏洞 CVE-2026-137940，發布時尚無修正版。本程式沒有使用 ImageMath，也不會用 Pillow 開啟使用者提供的圖片。
+
 ## v1.0.1
 
 ### 安全性

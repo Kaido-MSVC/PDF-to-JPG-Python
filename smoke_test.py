@@ -150,9 +150,10 @@ def attach_smoke_test(app, folder):
                 third_party = app.read_third_party()
                 for marker in ('licenses/CustomTkinter-6.0.0/LICENSE', 'Tom Schimansky',
                                'licenses/Pillow-13.0.0/LICENSE', 'licenses/darkdetect-0.8.0/LICENSE',
-                               'licenses/Python-3.13.17/LICENSE.txt', 'licenses/Roboto/',
-                               'licenses/MuPDF-1.28.6/thirdparty/freetype/FTL.TXT',
-                               'licenses/MuPDF-1.28.6/fonts/noto/COPYING',
+                               'licenses/Python-3.14.11/LICENSE.txt', 'licenses/Roboto/',
+                               'licenses/Tcl-Tk-9.0/license.terms', 'licenses/LibTomMath-1.3.0/LICENSE',
+                               'licenses/MuPDF-1.28.7/thirdparty/freetype/FTL.TXT',
+                               'licenses/MuPDF-1.28.7/fonts/noto/COPYING',
                                'Independent JPEG Group',
                                'Microsoft Visual C++ 執行階段使用條款'):
                     assert marker in third_party, f'missing bundled license: {marker}'

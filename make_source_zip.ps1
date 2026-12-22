@@ -3,8 +3,8 @@
 # Prepare the source files that must be shared in the same place as
 # dist\PDF-to-JPG.exe (AGPL-3.0 section 6):
 #   dist\PDF-to-JPG-<version>-source.zip   this project, from the committed HEAD
-#   dist\pymupdf-2.1.tar.gz                PyMuPDF 2.1 official sdist (unmodified)
-#   dist\mupdf-1.28.6-source.tar.gz        MuPDF 1.28.6 official source (unmodified)
+#   dist\pymupdf-2.3.tar.gz                PyMuPDF 2.3 official sdist (unmodified)
+#   dist\mupdf-1.28.7-source.tar.gz        MuPDF 1.28.7 official source (unmodified)
 #   dist\BUILD-INFO.json                   Source commit and built EXE SHA-256
 #   dist\SHA256SUMS.txt                    SHA-256 of the EXE and the files above
 # Run after committing and then running .\build.ps1.
@@ -15,12 +15,12 @@ Set-Location -LiteralPath $PSScriptRoot
 
 # Pinned upstream sources. Hashes: PyPI JSON API / GitHub release asset digest.
 $upstream = @(
-    @{ Name = 'pymupdf-2.1.tar.gz'
-       Url = 'https://files.pythonhosted.org/packages/13/d9/5ae3cce31a4a62de4f6979331b4d8d5b86a8f2520f06754cf5e69065c887/pymupdf-2.1.tar.gz'
-       Sha256 = '9ac95f98016e83eafb8f1d786396f9c60e400d559590596e5b2df9eb6384948b' },
-    @{ Name = 'mupdf-1.28.6-source.tar.gz'
-       Url = 'https://github.com/ArtifexSoftware/mupdf-downloads/releases/download/1.28.6/mupdf-1.28.6-source.tar.gz'
-       Sha256 = 'dc85000640a45d90ca9b77b061f6ca67cce0c4d4fbecf8819647baf573eef101' }
+    @{ Name = 'pymupdf-2.3.tar.gz'
+       Url = 'https://files.pythonhosted.org/packages/55/d5/4e1626771ae35ac35e5b26672fbd1e599b7aac6d57697136bc0336bbd61d/pymupdf-2.3.tar.gz'
+       Sha256 = '607f9569ee023828625fe97fe3e2529a111a9e82841b33f3398acfa742cfca87' },
+    @{ Name = 'mupdf-1.28.7-source.tar.gz'
+       Url = 'https://github.com/ArtifexSoftware/mupdf-downloads/releases/download/1.28.7/mupdf-1.28.7-source.tar.gz'
+       Sha256 = '4052527c5064dc15033f8c2d842665afd409be520c9f52945ef703e5dec9d3ea' }
 )
 
 $dirty = git status --porcelain

@@ -16,13 +16,13 @@ import pefile
 from PyInstaller.archive.readers import CArchiveReader
 
 ROOT = Path(__file__).resolve().parent
-# SHA-256 of the native members of the verified official PyMuPDF 2.1 Windows x64 wheel.
+# SHA-256 of the native members of the verified official PyMuPDF 2.3 Windows x64 wheel.
 NATIVE_HASHES = {
-    'mupdfcpp64.dll': 'dc45b1d83f15c668f9f85ee92614a31f51c63d22937473fd03ab709a747523c3',
-    '_mupdf.pyd': '016a5a99b104c56d3773f3e205fcfd53de8f7096999ece1234392f1a392813a2',
-    '_extra.pyd': '6a4893a3771381da3b5ca98aa3cf367756671df50b1165a2c16232615e7f5541',
-    '_features.pyd': 'e1816fe79825c2f15d41065ec71a6bf07de5ed684bbaa6fb5be1a4f0b78b2e89',
-    '_tgif.pyd': '9480132fe6d17909608a1a3d0fbef3ed63aeed422ddfb305dfbd03974089db1a',
+    'mupdfcpp64.dll': 'bfd9df715516e86d3a9858e8fee93d68bd2d0b09c7cc7db8a55eac76d3f33eb2',
+    '_mupdf.pyd': 'fbf59f700bda76d224c50948c80b5552a2d2f986ec316dcd3d75c2bd4164d2b5',
+    '_extra.pyd': 'c2bcbde60368836d9fc4f28237a6722bbef805f6674cb09f2076411a563d3030',
+    '_features.pyd': '57eb7f7b855c2619c68cea9f3c1148ddc0570a236eaa01b89bb5f86cb6fb156a',
+    '_tgif.pyd': '02142dfaf2259c53470cb434d9648e83255c32ada87c12bee1422a992f8c946c',
 }
 
 
@@ -80,14 +80,14 @@ def main():
     frozen = json.loads((run / 'frozen' / 'report.json').read_text(encoding='utf8'))
     assert frozen['passed'] and frozen['frozen'], frozen
     for gui in (source, frozen):
-        assert (gui['pymupdf'], gui['mupdf']) == ('2.1', '1.28.6'), gui
+        assert (gui['pymupdf'], gui['mupdf']) == ('2.3', '1.28.7'), gui
         assert gui['mupdf_dll_sha256'] == NATIVE_HASHES['mupdfcpp64.dll'], gui
     with pefile.PE(str(exe)) as pe:
         assert pe.FILE_HEADER.Machine == 0x8664, 'EXE is not Windows x64'
         ids = [entry.id for entry in pe.DIRECTORY_ENTRY_RESOURCE.entries]
         assert 3 in ids and 14 in ids and 16 in ids, 'EXE icon / version resources missing'
         version = pe.VS_FIXEDFILEINFO[0]
-        assert (version.FileVersionMS, version.FileVersionLS) == (65536, 65536)
+        assert (version.FileVersionMS, version.FileVersionLS) == (1 << 16, 2 << 16)  # 1.0.2.0
     report.update(passed=True, bytes=exe.stat().st_size,
                   sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),
                   source_gui=source, frozen_gui=frozen, pymupdf_native_sha256=native,

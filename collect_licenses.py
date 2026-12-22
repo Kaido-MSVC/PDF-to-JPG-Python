@@ -51,9 +51,10 @@ def copy(src, dst):
 
 def main():
     # licenses\MuPDF-* is copied from the MuPDF source release (see its
-    # PROVENANCE.md), not from .venv, so keep it.
+    # PROVENANCE.md), not from .venv, so keep it. The same applies to
+    # licenses\LibTomMath-*, copied from the Tcl source (Python ships only its DLL).
     for old in OUT.glob('*'):
-        if old.is_dir() and not old.name.startswith('MuPDF-'):
+        if old.is_dir() and not old.name.startswith(('MuPDF-', 'LibTomMath-')):
             shutil.rmtree(old)
     for dist_name, folder in PACKAGES.items():
         dist = md.distribution(dist_name)
@@ -67,7 +68,7 @@ def main():
     # Python's LICENSE.txt also carries the notices of bundled libraries
     # (OpenSSL, libffi, bzip2, zlib, Tcl/Tk, ...) and the MSVC runtime terms.
     copy(base / 'LICENSE.txt', OUT / f'Python-{sys.version.split()[0]}' / 'LICENSE.txt')
-    copy(base / 'tcl' / 'tk8.6' / 'license.terms', OUT / 'Tcl-Tk-8.6' / 'license.terms')
+    copy(base / 'tcl' / 'tk9.0' / 'demos' / 'license.terms', OUT / 'Tcl-Tk-9.0' / 'license.terms')
 
     # Roboto (shipped inside CustomTkinter) states "Licensed under the Apache
     # License, Version 2.0" in its font metadata; packaging ships that exact text.

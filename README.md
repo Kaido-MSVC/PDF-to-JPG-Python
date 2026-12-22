@@ -8,17 +8,17 @@
 
 ## 最新版本與安全更新
 
-**v1.0.1 — 安全更新（Security Update）**
+**v1.0.2 — 安全更新（Security Update）**
 
-- 更新至官方 PyMuPDF 2.1 Windows x64 套件（MuPDF 1.28.6、內含 Brotli 1.2.1），修復已確認的 Brotli 漏洞 **CVE-2026-111497**。
-- 建議使用舊版的使用者更新至 v1.0.1，並以正式發行頁的 SHA-256 清單核對下載檔案。
-- **仍有已知限制**：MuPDF 簽章驗證相關的 CVE-2026-112036、FreeType 資源耗用風險 CVE-2026-95512，以及對不受控 PDF 尚未提供程序級時間與記憶體隔離。風險、目前功能可達性與後續更新條件詳見下方「安全更新與限制」。
+- 更新至官方 PyMuPDF 2.3 Windows x64 套件（MuPDF 1.28.7、內含 Brotli 1.2.1），納入 MuPDF 簽章驗證漏洞 **CVE-2026-112036** 的修補。
+- 建議使用舊版的使用者更新至 v1.0.2，並以正式發行頁的 SHA-256 清單核對下載檔案。
+- **仍有已知限制**：FreeType 資源耗用風險 CVE-2026-95512、本程式未使用到的 Pillow ImageMath 漏洞 CVE-2026-137940，以及對不受控 PDF 尚未提供程序級時間與記憶體隔離。詳見下方「安全更新與限制」。
 
-[下載最新穩定版](https://github.com/Kaido-MSVC/PDF-to-JPG-Python/releases/latest) · [v1.0.1 發行說明](https://github.com/Kaido-MSVC/PDF-to-JPG-Python/releases/tag/v1.0.1) · [SHA256SUMS.txt](https://github.com/Kaido-MSVC/PDF-to-JPG-Python/releases/download/v1.0.1/SHA256SUMS.txt)
+[下載最新穩定版](https://github.com/Kaido-MSVC/PDF-to-JPG-Python/releases/latest) · [v1.0.2 發行說明](https://github.com/Kaido-MSVC/PDF-to-JPG-Python/releases/tag/v1.0.2) · [SHA256SUMS.txt](https://github.com/Kaido-MSVC/PDF-to-JPG-Python/releases/download/v1.0.2/SHA256SUMS.txt)
 
 ## 直接使用
 
-從 v1.0.1 正式發行頁下載 `PDF-to-JPG.exe`，將檔案儲存在可寫入的位置後雙擊執行。執行時無須安裝 Python。發行頁同時提供三份對應原始碼附件、建置紀錄與 SHA-256 清單。
+從 v1.0.2 正式發行頁下載 `PDF-to-JPG.exe`，將檔案儲存在可寫入的位置後雙擊執行。執行時無須安裝 Python。發行頁同時提供三份對應原始碼附件、建置紀錄與 SHA-256 清單。
 
 1. 按「加入 PDF」，選擇一份或多份 PDF。支援含中文或日文的檔名與路徑。
 2. 選擇輸出目錄、150 / 200 / 300 / 600 DPI，以及 1–100 的 JPG 品質。
@@ -48,12 +48,12 @@
 
 ## 開發與重建
 
-專案使用自己的 `.venv`：Python 3.13.17 x64、CustomTkinter 6.0.0、PyMuPDF 2.1（MuPDF 1.28.6、Brotli 1.2.1）、Pillow 13.0.0、PyInstaller 6.22.3、pefile 2024.8.26。
+專案使用自己的 `.venv`：Python 3.14.11 x64、CustomTkinter 6.0.0、PyMuPDF 2.3（MuPDF 1.28.7、Brotli 1.2.1）、Pillow 13.0.0、PyInstaller 6.22.3、pefile 2024.8.26。
 
 首次建立（或重建）環境：
 
 ```powershell
-py -3.13 -m venv .venv
+py -3.14 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 ```
 
@@ -67,7 +67,7 @@ py -3.13 -m venv .venv
 
 `build.ps1` 預設使用 `.venv`。從 Git 建置時，工作樹須維持乾淨。腳本核對 Python 與鎖定套件版本，執行單元測試，使用每次新建的 PyInstaller 工作目錄與快取，產出 EXE 及記錄 Git commit 與 EXE SHA-256 的 `BUILD-INFO.json`。原始碼 ZIP 解壓後也可重建 EXE，此時建置紀錄的 commit 欄位為空。圖示取自專案資源。建置需要 Visual Studio 2026（含「使用 C++ 的桌面開發」工作負載），`MSVCP140.dll` 取自 `VC\Redist\MSVC\14.52.37025\x64\Microsoft.VC145.CRT`，目錄版本與 SHA-256 固定在 `PDF-to-JPG.spec`。建置工作目錄與單元測試紀錄存於 `work`，成品預設在 `dist`。
 
-`requirements.txt` 記錄直接相依套件，`requirements-lock.txt` 鎖定完整環境。PyMuPDF 2.1 連帶安裝的 onnxruntime、layout 與 LLM 套件會在封裝時排除。
+`requirements.txt` 記錄直接相依套件，`requirements-lock.txt` 鎖定完整環境。PyMuPDF 2.3 連帶安裝的 onnxruntime、layout 與 LLM 套件會在封裝時排除。
 
 `verify.py` 會建立獨立測試資料夾，執行核心與 GUI 測試，將 EXE 複製到含中文、日文的路徑，以不含 Python 的子程序 PATH 啟動，再核對 EXE 的 x64 架構、圖示、版本資源及封裝內的 PDF 原生函式庫 SHA-256。GUI 測試會轉換 Brotli 壓縮頁面，並記錄 Windows 實際載入的 MuPDF DLL 雜湊。報告與截圖存於 `work\verify-日期時間`。可用 `build.ps1 -PythonPath ... -OutputDirectory ...` 和 `verify.py --exe ... --unit-test-log ...` 驗證獨立建置，也可沿用該次建置的單元測試紀錄。
 
@@ -79,7 +79,7 @@ py -3.13 -m venv .venv
 - `smoke_test.py`、`verify.py`：來源程式與封裝 EXE 的整合驗證。
 - `make_icon.py`、`assets`：本專案繪製的圖示及多尺寸 ICO。
 - `PDF-to-JPG.spec`、`version_info.txt`、`build.ps1`：單一 EXE 建置設定。
-- `collect_licenses.py`、`licenses`：第三方授權全文，會內嵌於 EXE。Python 套件的授權由腳本從建置環境複製。MuPDF 1.28.6 的授權來源見 `licenses\MuPDF-1.28.6\PROVENANCE.md`。
+- `collect_licenses.py`、`licenses`：第三方授權全文，會內嵌於 EXE。Python 套件的授權由腳本從建置環境複製。MuPDF 1.28.7 的授權來源見 `licenses\MuPDF-1.28.7\PROVENANCE.md`，LibTomMath 的授權取自 Tcl 9.0.5 官方原始碼。
 - `make_source_zip.ps1`：產生對應原始碼包、驗證上游 AGPL 原始碼包並輸出 `SHA256SUMS.txt`。
 
 封裝收集 CustomTkinter 的主題及字型、MuPDF DLL，排除本功能未使用的選用 layout / LLM 模組。驗證已在 Windows 11 25H2 x64 完成。可攜版以移除 Python 的子程序 PATH 驗證，尚未在另一台乾淨 Windows 或其他 Windows 版本測試。
@@ -93,8 +93,9 @@ py -3.13 -m venv .venv
 
 ## 安全更新與限制
 
-- v1.0.1 使用官方 PyMuPDF 2.1 Windows x64 wheel，其中的 MuPDF 1.28.6 內附 Brotli 1.2.1，修復 CVE-2026-111497。[PyMuPDF 2.1 發行說明](https://github.com/pymupdf/PyMuPDF/releases/tag/2.1) · [Brotli 1.2.1 安全公告](https://github.com/google/brotli/releases/tag/v1.2.1)
-- MuPDF 1.28.6 仍含 CVE-2026-112036 的受影響簽章驗證程式。現有功能呼叫 PDF 開啟、密碼解鎖與頁面渲染，靜態檢查未找到連到該簽章驗證函式的路徑。待官方 PyMuPDF 的 Windows wheel 納入對應修補後，核對原始碼、DLL 與回歸結果再升級。[Artifex 修補提交](https://github.com/ArtifexSoftware/mupdf/commit/3984925b660afb8a781ddf504021e91be1bc671e)
+- v1.0.2 使用官方 PyMuPDF 2.3 Windows x64 wheel，其中的 MuPDF 1.28.7 已納入 CVE-2026-112036 的簽章驗證修補。[PyMuPDF 2.3 發行說明](https://github.com/pymupdf/PyMuPDF/releases/tag/2.3) · [Artifex 修補提交](https://github.com/ArtifexSoftware/mupdf/commit/3984925b660afb8a781ddf504021e91be1bc671e)
+- MuPDF 1.28.7 內附的 Brotli 維持 1.2.1，已含 CVE-2026-111497 的修復（自 v1.0.1 起）。[Brotli 1.2.1 安全公告](https://github.com/google/brotli/releases/tag/v1.2.1)
+- Pillow 13.0.0 的 ImageMath 有整數除法當機漏洞 CVE-2026-137940，v1.0.2 發布時尚無修正版。本程式沒有使用 ImageMath，也不會用 Pillow 開啟使用者提供的圖片。
 - MuPDF 內含 FreeType 2.14.3。轉換可能解碼 PDF 內嵌的 CID 字型，仍有 CVE-2026-95512 所述的資源耗用風險，應隨上游安全更新一併追蹤。[FreeType 修補提交](https://gitlab.freedesktop.org/freetype/freetype/-/commit/f3ca71c9900fe860849b3163a6e2c1e765b291d9)
 - 渲染仍在背景執行緒執行。程式會在目前的原生呼叫或 JPG 寫入返回後回應取消。像素上限與減少點陣圖複製可降低一般轉換的記憶體用量，對不受控輸入仍缺少程序級的時間、記憶體隔離。
 
@@ -104,9 +105,9 @@ EXE 內含 AGPL-3.0 的 PyMuPDF / MuPDF。轉發 EXE 時，不論分享對象多
 
 1. 提交所有變更後執行 `.\build.ps1`，確保 EXE 由已提交的版本建置。
 2. 執行 `.\make_source_zip.ps1`。腳本會以 `BUILD-INFO.json` 核對目前 Git commit 和 EXE 實際 SHA-256，再用該 commit 建立原始碼 ZIP。上游檔案以固定的 SHA-256 驗證，快取於 `work\upstream-sources`。可選用 `-OutputDirectory` 指向同一次建置的輸出資料夾。
-   - `PDF-to-JPG-1.0.1-source.zip`：本程式原始碼、資源、授權、建置腳本及鎖定版本清單，ZIP 註解內有 commit。
-   - `pymupdf-2.1.tar.gz`：PyMuPDF 2.1 官方 sdist。
-   - `mupdf-1.28.6-source.tar.gz`：PyMuPDF 2.1 使用的 MuPDF 官方原始碼包，含 thirdparty。
+   - `PDF-to-JPG-1.0.2-source.zip`：本程式原始碼、資源、授權、建置腳本及鎖定版本清單，ZIP 註解內有 commit。
+   - `pymupdf-2.3.tar.gz`：PyMuPDF 2.3 官方 sdist。
+   - `mupdf-1.28.7-source.tar.gz`：PyMuPDF 2.3 使用的 MuPDF 官方原始碼包，含 thirdparty。
    - `BUILD-INFO.json`：建置 commit 與 EXE 的 SHA-256。
    - `SHA256SUMS.txt`：EXE、建置紀錄與原始碼檔案的 SHA-256。
 3. 將 EXE 與上列五個檔案放在同一個分享位置一併提供。

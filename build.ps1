@@ -8,7 +8,7 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 if (-not (Test-Path -LiteralPath $PythonPath -PathType Leaf)) {
-    throw '.venv not found. Create it: py -3.13 -m venv .venv; .venv\Scripts\python.exe -m pip install -r requirements-lock.txt'
+    throw '.venv not found. Create it: py -3.14 -m venv .venv; .venv\Scripts\python.exe -m pip install -r requirements-lock.txt'
 }
 $commit = $null
 if (Test-Path -LiteralPath (Join-Path $PSScriptRoot '.git')) {
@@ -23,7 +23,7 @@ import sys
 from importlib.metadata import version
 from pathlib import Path
 
-assert sys.version_info[:3] == (3, 13, 17), sys.version
+assert sys.version_info[:3] == (3, 14, 11), sys.version
 assert sys.platform == 'win32' and sys.maxsize == 2**63 - 1, 'Windows x64 Python required'
 for line in Path('requirements-lock.txt').read_text(encoding='utf-8').splitlines():
     if line and not line.startswith('#'):
